@@ -1,0 +1,44 @@
+{
+  "chunk_size": {
+    "type": "int",
+    "description": "文本分块大小（字符数）",
+    "hint": "与知识库创建时的分块参数一致即可，默认 512",
+    "default": 512
+  },
+  "chunk_overlap": {
+    "type": "int",
+    "description": "分块重叠大小（字符数）",
+    "hint": "默认 50",
+    "default": 50
+  },
+  "batch_size": {
+    "type": "int",
+    "description": "向量化批处理大小",
+    "hint": "每次向 embedding 模型提交的文本块数量，默认 32",
+    "default": 32
+  },
+  "tasks_limit": {
+    "type": "int",
+    "description": "并发任务数",
+    "hint": "单文件内向量化并发的上限，默认 3",
+    "default": 3
+  },
+  "max_retries": {
+    "type": "int",
+    "description": "单文件最大重试次数",
+    "hint": "向量化失败时的重试次数，默认 3",
+    "default": 3
+  },
+  "progress_interval": {
+    "type": "int",
+    "description": "进度推送间隔（文件数）",
+    "hint": "每上传多少个文件推送一次进度消息，默认 20",
+    "default": 20
+  },
+  "glob_pattern": {
+    "type": "string",
+    "description": "文件匹配模式",
+    "hint": "递归匹配的文件类型，默认 *.md（Markdown）",
+    "default": "*.md"
+  }
+}
